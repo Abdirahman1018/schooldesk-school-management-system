@@ -1,0 +1,13 @@
+/.DS_Store
+/.idea/
+/desktop-client/build/
+/desktop-client/dist/
+/server/.m2/
+/server/target/
+/server/deployment/school.env
+/server/deployment/secrets/
+/server/maintenance/backups/
+/server/schooldesk-startup.txt
+.env
+*.log
+*.sdbk

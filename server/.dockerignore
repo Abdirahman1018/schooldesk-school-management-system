@@ -1,0 +1,5 @@
+.m2/
+target/
+maintenance/backups/
+deployment/secrets/
+*.log

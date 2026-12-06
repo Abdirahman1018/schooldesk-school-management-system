@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="SchoolDesk-Desktop" default="run" basedir=".">
+    <property file="nbproject/private/private.properties"/>
+    <property file="nbproject/project.properties"/>
+    <property name="src.dir" value="src/main/java"/>
+    <property name="resources.dir" value="src/main/resources"/>
+    <property name="build.dir" value="build"/>
+    <property name="build.classes.dir" value="${build.dir}/classes"/>
+    <property name="main.class" value="com.schooldesk.desktop.SchoolDeskDesktop"/>
+    <property name="schooldesk.url" value="http://localhost:8080"/>
+    <property name="javafx.sdk.path" value="${user.home}/Downloads/openjfx-27.0.1.1_windows-x64_bin-sdk/javafx-sdk-27.0.1.1"/>
+    <property name="jdk.home" value="C:/Program Files/Apache NetBeans/jdk"/>
+
+    <target name="clean" description="Remove the desktop app build files">
+        <delete dir="${build.dir}" quiet="true"/>
+    </target>
+
+    <target name="compile" description="Compile SchoolDesk Desktop">
+        <available file="${javafx.sdk.path}/lib/javafx.web.jar" property="javafx.sdk.found"/>
+        <fail unless="javafx.sdk.found" message="JavaFX SDK not found. Set javafx.sdk.path in nbproject/private/private.properties."/>
+        <mkdir dir="${build.classes.dir}"/>
+        <javac srcdir="${src.dir}" destdir="${build.classes.dir}" encoding="UTF-8"
+               includeantruntime="false" release="26" modulepath="${javafx.sdk.path}/lib">
+            <compilerarg value="--add-modules"/>
+            <compilerarg value="javafx.controls,javafx.fxml,javafx.web"/>
+        </javac>
+        <copy todir="${build.classes.dir}">
+            <fileset dir="${resources.dir}"/>
+        </copy>
+    </target>
+
+    <target name="run" depends="compile" description="Run the desktop app">
+        <exec executable="${jdk.home}/bin/java.exe" dir="." failonerror="true">
+            <arg value="-Dschooldesk.url=${schooldesk.url}"/>
+            <arg value="--module-path"/>
+            <arg path="${build.classes.dir};${javafx.sdk.path}/lib"/>
+            <arg value="--module"/>
+            <arg value="com.schooldesk.desktop/${main.class}"/>
+        </exec>
+    </target>
+</project>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102746">
+  <title>Account security | SchoolDesk</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>.account-required{max-width:720px;margin:0 0 16px;padding:14px 16px;border:1px solid #f0d7a9;border-radius:9px;background:#fff8e9;color:#76541b}.account-required b,.account-required span{display:block}.account-required b{font-size:12px}.account-required span{margin-top:5px;font-size:11px;line-height:1.5}</style>
+  <link rel="stylesheet" href="classic.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="/" aria-label="SchoolDesk overview"><span class="brand-mark" aria-hidden="true">S</span><span><strong>SchoolDesk</strong><small>School administration</small></span></a>
+      <div class="school-switcher"><span class="school-avatar">S</span><span><b id="school-name">School</b><small>School workspace</small></span><span class="chevron">⌄</span></div>
+      <div class="nav-caption">WORKSPACE</div>
+      <nav>
+        <a class="nav-item" href="/"><span class="nav-icon">◫</span>Overview</a>
+        <a class="nav-item" href="/classes.html"><span class="nav-icon">▦</span>Classes</a>
+        <a class="nav-item" href="/attendance.html"><span class="nav-icon">✓</span>Attendance</a>
+        <a class="nav-item" href="/reports.html"><span class="nav-icon">▤</span>Reports</a>
+        <div class="nav-caption nav-caption-spaced">MY ACCOUNT</div>
+        <a class="nav-item active" href="/account.html" aria-current="page"><span class="nav-icon">⚙</span>Account security</a>
+      </nav>
+      <div class="sidebar-bottom"><div class="profile"><span class="profile-avatar">SD</span><span><b id="username">Staff</b><small id="user-role">Staff account</small></span></div></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div class="breadcrumb"><a href="/" style="color:inherit;text-decoration:none">SchoolDesk</a><span class="slash">/</span><b>Account security</b></div><div class="top-actions"><span class="demo-chip"><i></i> School workspace</span><span class="top-avatar">SD</span><form action="/logout" method="post" style="display:inline"><input type="hidden" name="_csrf" id="logout-csrf"><button class="button secondary" type="submit">Sign out</button></form></div></header>
+      <section class="content">
+        <div class="page-heading"><div><div class="eyebrow">PERSONAL SETTINGS</div><h1>Account security</h1><p>Update your sign-in password.</p></div></div>
+        <div class="account-required" id="required-notice" role="status" hidden><b>Change your temporary password to continue</b><span>Your administrator gave you a temporary password. Choose a private password now; the rest of SchoolDesk will open after you change it.</span></div>
+        <section class="panel account-panel" aria-labelledby="password-heading">
+          <div class="panel-heading"><div><h2 id="password-heading">Change password</h2><p>Use a long, unique password that you do not use for another account.</p></div></div>
+          <form id="password-form" class="account-form" autocomplete="on">
+            <label>Current password<input name="currentPassword" type="password" autocomplete="current-password" required maxlength="200"></label>
+            <label>New password<input name="newPassword" type="password" autocomplete="new-password" minlength="14" maxlength="200" required aria-describedby="password-guidance"><small id="password-guidance">At least 14 characters. A phrase made of several words is easier to remember.</small></label>
+            <label>Confirm new password<input name="confirmPassword" type="password" autocomplete="new-password" minlength="14" maxlength="200" required></label>
+            <div id="form-message" class="account-message" role="status" aria-live="polite" hidden></div>
+            <div class="dialog-actions"><button class="button primary" id="change-password" type="submit">Update password</button></div>
+          </form>
+        </section>
+        <div class="notice"><span class="notice-icon">i</span><div><b>After you update</b><span>Your other signed-in sessions will be signed out. Keep your new password private; support staff will never need to ask you for it.</span></div></div>
+        <footer class="footer"><span>SchoolDesk <span class="footer-sep">·</span> Early access</span><span><span class="secure-dot"></span> Staff sign-in enabled</span></footer>
+      </section>
+    </main>
+  </div>
+  <script src="workflow.js"></script>
+  <script src="account.js"></script>
+</body>
+</html>

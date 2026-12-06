@@ -1,0 +1,11 @@
+.workflow-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 18px;padding:0;list-style:none}
+.workflow-strip li{position:relative;min-width:0;display:flex;align-items:center;gap:11px;padding:12px 14px;border:1px solid #dfe7eb;border-radius:9px;background:linear-gradient(135deg,#fff,#f7fafb)}
+.workflow-strip li:not(:last-child)::after{content:"→";position:absolute;z-index:1;right:-12px;top:50%;width:22px;height:22px;display:grid;place-items:center;transform:translateY(-50%);border:1px solid #dfe7eb;border-radius:50%;background:#fff;color:#74889a;font-size:13px}
+.workflow-number{flex:0 0 28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#e3f4ee;color:#168674;font-size:12px;font-weight:800}
+.workflow-strip li:nth-child(2) .workflow-number{background:#ecedf9;color:#6b66ad}
+.workflow-strip li:nth-child(3) .workflow-number{background:#fff1dc;color:#b37a26}
+.workflow-strip li>span:last-child{min-width:0}
+.workflow-strip b,.workflow-strip small{display:block}
+.workflow-strip b{color:#294258;font-size:11px}
+.workflow-strip small{margin-top:3px;color:#77889a;font-size:10px;line-height:1.35}
+@media(max-width:760px){.workflow-strip{grid-template-columns:1fr;gap:8px}.workflow-strip li{padding:10px 12px}.workflow-strip li:not(:last-child)::after{content:"↓";right:14px;top:auto;bottom:-14px;transform:none;width:20px;height:20px}}

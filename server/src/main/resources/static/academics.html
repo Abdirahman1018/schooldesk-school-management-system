@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Academics | SchoolDesk</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="classic.css">
+  <style>
+    .academic-wrap{max-width:1300px;margin:28px auto;padding:0 24px 28px}
+    .academic-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}
+    .academic-head h1{margin:5px 0}.academic-head p{margin:6px 0;color:#e2ebf0}
+    .academic-head a{color:#fff}.academic-head nav{display:flex;gap:14px;flex-wrap:wrap}
+    .academic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .academic-card{min-width:0;background:#fff;border:1px solid #d4d9dd;padding:18px}
+    .academic-card h2{margin:0 0 5px;font-size:17px}.academic-card p{font-size:12px;color:#718096;margin:0 0 14px}
+    .academic-card.wide{grid-column:1/-1}
+    .setup-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .academic-form{display:grid;gap:9px}.academic-form label{display:grid;gap:5px;font-size:12px;font-weight:650;color:#3a4e60}
+    .academic-form input,.academic-form select{height:36px;min-width:0;border:1px solid #c7cdd2;border-radius:4px;background:white;padding:0 9px;font:13px Segoe UI,Arial,sans-serif}
+    .academic-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+    .academic-message{min-height:20px;margin:8px 0;color:#466579;font-size:12px}
+    .academic-message.error{color:#a33d32}.academic-message.success{color:#26744e}
+    .academic-table{max-height:54vh;overflow:auto;margin-top:12px}
+    .academic-table input{width:105px;height:32px;border:1px solid #c7cdd2;border-radius:4px;padding:0 8px}
+    .academic-status{padding:4px 8px;border-radius:14px;background:#f2ead5;color:#76570b;font-size:11px}
+    .academic-status.ready{background:#e4f4e9;color:#276a43}
+    .muted{color:#718096;font-size:12px}.academic-hidden{display:none!important}
+    @media(max-width:850px){.academic-grid,.setup-grid{grid-template-columns:1fr}.academic-card.wide{grid-column:auto}.academic-head{align-items:flex-start;flex-direction:column}.academic-wrap{padding:0 12px 20px}}
+    @media print{.no-print{display:none!important}}
+  </style>
+</head>
+<body>
+<main class="academic-wrap">
+  <header class="academic-head classes-head">
+    <div><div class="eyebrow">SCHOOLDESK / ACADEMICS</div><h1 id="school-title">Marks and report cards</h1>
+      <p>Subject teachers submit marks. The class manager reviews and prepares printable report cards.</p>
+      <nav><a id="registry-link" href="/">← Student registry</a><a id="classes-link" href="/classes.html">Classes</a><a href="/account.html">My account</a></nav>
+    </div>
+    <form action="/logout" method="post"><input type="hidden" name="_csrf" id="logout-csrf"><button class="button secondary">Sign out</button></form>
+  </header>
+  <div class="academic-message" id="page-message" role="status"></div>
+  <div class="academic-grid">
+    <section class="academic-card wide" id="setup-card">
+      <h2>Academic setup</h2><p>Set the school’s term dates, subjects, and class responsibilities. Term names stay flexible until the school confirms its calendar.</p>
+      <div class="setup-grid">
+        <form class="academic-form" id="term-form">
+          <h3>Add academic term</h3>
+          <label>Term name<input name="termName" maxlength="100" required placeholder="Example: 2026–2027, Term 1"></label>
+          <label>Start date<input name="startDate" type="date" required></label>
+          <label>End date<input name="endDate" type="date" required></label>
+          <label><span><input name="active" type="checkbox" checked> Active term</span></label>
+          <button class="button primary">Save term</button>
+        </form>
+        <form class="academic-form" id="subject-form">
+          <h3>Add subject</h3>
+          <label>Grade<input name="grade" maxlength="20" required placeholder="Example: Grade 8 or Form 2"></label>
+          <label>Subject name<input name="subjectName" maxlength="80" required placeholder="Example: Mathematics"></label>
+          <button class="button primary">Save subject</button>
+        </form>
+        <form class="academic-form" id="assignment-form">
+          <h3>Assign subject teacher</h3>
+          <label>Class<select name="classId" required></select></label>
+          <label>Subject<select name="subjectId" required></select></label>
+          <label>Staff login<select name="teacherUsername" required></select></label>
+          <button class="button primary">Save assignment</button>
+        </form>
+        <form class="academic-form" id="manager-form">
+          <h3>Assign class manager</h3>
+          <label>Class<select name="classId" required></select></label>
+          <label>Class manager login<select name="username"></select></label>
+          <button class="button primary">Save class manager</button>
+        </form>
+      </div>
+      <div class="academic-table"><table><thead><tr><th>Grade</th><th>Class</th><th>Subject</th><th>Teacher</th><th></th></tr></thead><tbody id="assignment-rows"></tbody></table></div>
+      <p class="academic-message" id="setup-message" role="status"></p>
+    </section>
+
+    <section class="academic-card" id="marks-card">
+      <h2>Enter subject marks</h2><p>Teachers can edit drafts. Once submitted, the class manager can review them for report cards.</p>
+      <form class="academic-form" id="mark-select-form">
+        <label>Class<select name="classId" required></select></label>
+        <label>Subject<select name="subjectId" required></select></label>
+        <label>Academic term<select name="termId" required></select></label>
+        <label>Maximum score<input name="maximumScore" type="number" min="0.01" max="100000" step="0.01" value="100" required></label>
+        <div class="academic-actions"><button class="button secondary" id="load-roster" type="button">Load students</button></div>
+      </form>
+      <p class="academic-message" id="marks-message" role="status"></p>
+      <div class="academic-table"><table><thead><tr><th>Student ID</th><th>Student</th><th>Mark</th><th>Maximum</th><th>Status</th></tr></thead><tbody id="marks-rows"></tbody></table></div>
+      <div class="academic-actions"><button class="button primary" id="save-drafts" type="button" disabled>Save marks</button><button class="button secondary" id="submit-marks" type="button" disabled>Submit marks</button></div>
+    </section>
+
+    <section class="academic-card" id="class-report-card">
+      <h2>Class report cards</h2><p>Review submitted marks. A report card is printable after all assigned subject marks are submitted.</p>
+      <form class="academic-form" id="class-report-form">
+        <label>Class<select name="classId" required></select></label>
+        <label>Academic term<select name="termId" required></select></label>
+        <div class="academic-actions"><button class="button secondary" id="load-class-report" type="button">Review class</button><button class="button primary" id="publish-cards" type="button" disabled>Prepare report cards</button></div>
+      </form>
+      <p class="academic-message" id="class-report-message" role="status"></p>
+      <div class="academic-table"><table><thead><tr><th>Student</th><th>Submitted subjects</th><th>Average</th><th>Report card</th></tr></thead><tbody id="class-report-rows"></tbody></table></div>
+    </section>
+  </div>
+  <p class="muted">Demo scoring shows percentages only. Confirm the school’s grading scale and report-card format before using real marks.</p>
+</main>
+<script src="workflow.js"></script>
+<script src="academics.js"></script>
+</body>
+</html>

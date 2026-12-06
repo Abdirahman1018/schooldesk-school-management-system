@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-GB">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Admissions | SchoolDesk</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="classic.css">
+<style>
+.admission-wrap{max-width:1350px;margin:24px auto;padding:0 22px}.admission-head{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:18px 0}.admission-head h1{margin:6px 0}.admission-head p{margin:6px 0;color:#718096}.admission-tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid #dce3e9;padding-bottom:10px;margin-bottom:18px}.admission-tabs a{color:#29445e;text-decoration:none;padding:9px 12px;border-radius:6px;font-size:13px}.admission-tabs a:hover{background:#edf3f6}.admission-tabs a[aria-current=page]{background:#587e96;color:#fff}.admission-layout{display:grid;grid-template-columns:300px 1fr;gap:16px}.admission-card{min-width:0;background:#fff;border:1px solid #e4eaf0;border-radius:12px;padding:18px;box-shadow:0 6px 20px #1027460a}.admission-card h2{margin:0 0 7px;font-size:17px}.admission-card p{color:#718096;font-size:12px;margin:0 0 14px}.admission-search,.admission-card input,.admission-card select,.admission-card textarea{box-sizing:border-box;width:100%;min-width:0;border:1px solid #d7dfe8;border-radius:7px;padding:9px;font:inherit}.admission-search{margin:0 0 10px}.admission-student-list{max-height:62vh;overflow:auto;display:grid;gap:6px}.admission-student-list button{padding:10px;text-align:left;border:1px solid #e2e8ed;border-radius:7px;background:#fff;cursor:pointer;color:#253a4e}.admission-student-list button.active{border-color:#168a72;background:#eef8f4}.admission-student-list small{display:block;color:#6d7f90;margin-top:3px}.admission-form{display:grid;gap:15px}.admission-form fieldset{border:0;padding:0;margin:0}.admission-form fieldset:disabled{opacity:.6}.admission-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.admission-fields label,.parent-entry label{display:grid;gap:5px;font-size:12px;color:#50637a;font-weight:600}.admission-fields .wide{grid-column:1/-1}.admission-parent-list{display:grid;gap:10px}.parent-entry{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:13px;border:1px solid #e4eaf0;border-radius:9px}.parent-entry h3{grid-column:1/-1;margin:0;font-size:13px}.parent-entry .check{display:flex;align-items:center;gap:7px;grid-column:1/-1}.parent-entry .check input{width:auto}.parent-entry .remove{justify-self:start}.admission-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.admission-message{min-height:20px;padding:10px;border-radius:7px;color:#52697b;font-size:12px}.admission-message.error{background:#fff2dd;color:#7c4b00}.admission-message.success{background:#e8f6ee;color:#246647}.admission-status{font-size:11px;color:#6b7b8c}@media(max-width:850px){.admission-wrap{padding:0 12px}.admission-layout{grid-template-columns:1fr}.admission-head{align-items:flex-start;flex-direction:column}.admission-student-list{max-height:220px}.admission-fields,.parent-entry{grid-template-columns:1fr}.admission-fields .wide,.parent-entry h3,.parent-entry .check{grid-column:auto}}
+</style></head>
+<body><main class="admission-wrap">
+  <header class="admission-head"><div><div class="eyebrow">SCHOOLDESK / ENGLAND DEMO</div><h1 id="school-title">Admission register</h1><p>Complete the England admission details for a student already in the SchoolDesk registry. Use fictional data for this demo.</p></div><form action="/logout" method="post"><input type="hidden" name="_csrf" id="logout-csrf"><button class="button secondary">Sign out</button></form></header>
+  <nav class="admission-tabs" aria-label="SchoolDesk sections"><a href="/" data-section="Students">Students</a><a href="/admissions.html" data-section="Admissions" aria-current="page">Admissions</a><a href="/classes.html" data-section="Classes">Classes</a><a href="/attendance-england.html" data-section="Attendance">Attendance</a><a href="/academics.html" data-section="Academics">Marks &amp; report cards</a><a href="/finance.html" data-section="Finance">Fees &amp; finance</a><a href="/reports.html" data-section="Reports">Reports</a></nav>
+  <div class="admission-message" id="admission-message" role="status">Loading student records…</div>
+  <div class="admission-layout">
+    <section class="admission-card"><h2>Choose a student</h2><p>Create the basic student record first, then complete these restricted admission details.</p><input class="admission-search" id="student-search" type="search" placeholder="Search by name or student ID"><div class="admission-student-list" id="student-list"></div><div class="admission-status" id="student-count"></div></section>
+    <section class="admission-card"><h2 id="form-title">Admission details</h2><p id="student-summary">Select a student on the left to begin.</p>
+      <form class="admission-form" id="admission-form">
+        <fieldset id="admission-fields" disabled>
+          <div class="admission-fields">
+            <label>Legal forename<input name="legalForename" maxlength="100" required></label>
+            <label>Middle names (if any)<input name="middleNames" maxlength="160"></label>
+            <label>Legal surname<input name="legalSurname" maxlength="100" required></label>
+            <label>Preferred surname (if any)<input name="preferredSurname" maxlength="100"></label>
+            <label>Former surname (if any)<input name="formerSurname" maxlength="100"></label>
+            <label>UPN (if already assigned)<input name="upn" maxlength="13" autocomplete="off"><small>Enter the pupil’s existing UPN. SchoolDesk does not generate it.</small></label>
+            <label>Sex as recorded by the school<input name="sex" maxlength="20" required placeholder="School's admission-record value"></label>
+            <label>Name used at school<input name="knownAs" maxlength="100" placeholder="Leave blank if same as full name"></label>
+            <label>Date of birth<input name="dateOfBirth" type="date" required></label>
+            <label>First day at this school<input name="admissionDate" type="date" required></label>
+            <label>Last school attended (if any)<input name="previousSchoolName" maxlength="160"></label>
+            <label class="wide">Last school address (if any)<input name="previousSchoolAddress" maxlength="255"></label>
+            <label class="wide">Pupil home address<input name="pupilAddress" id="pupil-address" maxlength="255" required></label>
+            <label>Home postcode (if known)<input name="homePostcode" maxlength="10" autocomplete="postal-code"></label>
+          </div>
+          <div><h2>Parents</h2><p>Record each parent’s full name and address. Add an emergency number for each parent the pupil normally lives with.</p><div class="admission-parent-list" id="parent-list"></div><div class="admission-actions"><button class="button secondary" id="add-parent" type="button">Add parent</button></div></div>
+          <label id="change-reason-wrap" hidden>Reason for changing saved admission details<textarea name="changeReason" maxlength="500" rows="2" placeholder="Required when updating an existing record"></textarea></label>
+          <div class="admission-actions"><button class="button primary" id="save-admission" type="submit">Save admission details</button><span class="admission-status" id="save-status"></span></div>
+        </fieldset>
+      </form>
+      <details class="admission-card" id="history-card" hidden><summary>Admission change history</summary><div id="admission-history" class="admission-status">No changes recorded.</div></details>
+    </section>
+  </div>
+</main><script src="navigation.js"></script><script src="workflow.js"></script><script src="admissions.js"></script></body></html>

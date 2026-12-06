@@ -1,0 +1,67 @@
+services:
+  db:
+    build:
+      context: .
+      dockerfile: mysql/Dockerfile
+    image: schooldesk-mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: schooldesk
+      MYSQL_ROOT_PASSWORD_FILE: /run/secrets/mysql_root_password
+    secrets:
+      - mysql_root_password
+      - schooldesk_migration_db_password
+      - schooldesk_app_db_password
+    volumes:
+      - schooldesk_database:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping --protocol=socket --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  schooldesk:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile
+    image: schooldesk:0.1.0
+    restart: unless-stopped
+    init: true
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - ./school.env
+      - ./secrets/bootstrap.env
+    environment:
+      SPRING_CONFIG_IMPORT: configtree:/run/secrets/
+      SCHOOLDESK_DB_URL: jdbc:mysql://db:3306/schooldesk?serverTimezone=UTC
+      SCHOOLDESK_DB_USER: schooldesk_app
+      SCHOOLDESK_MIGRATION_DB_USER: schooldesk_migrator
+      SCHOOLDESK_COOKIE_SECURE: "true"
+    secrets:
+      - source: schooldesk_app_db_password
+        target: schooldesk.db.password
+      - source: schooldesk_migration_db_password
+        target: schooldesk.flyway.password
+    ports:
+      - "127.0.0.1:${SCHOOLDESK_HTTP_PORT:-8080}:8080"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=128m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+secrets:
+  mysql_root_password:
+    file: ./secrets/mysql_root_password
+  schooldesk_migration_db_password:
+    file: ./secrets/schooldesk_migration_db_password
+  schooldesk_app_db_password:
+    file: ./secrets/schooldesk_app_db_password
+
+volumes:
+  schooldesk_database:

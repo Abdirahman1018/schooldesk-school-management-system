@@ -1,0 +1,21 @@
+.desktop-shell { -fx-font-family: "Segoe UI", Arial, sans-serif; -fx-background-color: #f4f6f8; }
+.desktop-header { -fx-background-color: #587d96; -fx-padding: 12 20 12 18; -fx-min-height: 66; }
+.brand-mark { -fx-background-color: #ffffff; -fx-background-radius: 4; -fx-text-fill: #587d96; -fx-font-weight: bold; -fx-font-size: 20; -fx-alignment: center; -fx-min-width: 36; -fx-min-height: 36; }
+.brand-title { -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 18; }
+.brand-subtitle { -fx-text-fill: #e0eaf0; -fx-font-size: 11; }
+.connection-status { -fx-text-fill: #f4f7fa; -fx-font-size: 12; }
+.connection-status.connected { -fx-text-fill: #e1ffe9; }
+.connection-status.disconnected { -fx-text-fill: #fff1cc; }
+.reconnect-button, .open-button { -fx-background-color: #e6e6e6; -fx-border-color: #c7c7c7; -fx-border-radius: 3; -fx-background-radius: 3; -fx-font-weight: bold; -fx-padding: 7 16; }
+.reconnect-button:hover, .open-button:hover { -fx-border-color: #19b9e6; }
+.address-bar { -fx-background-color: #f6f7f8; -fx-padding: 8 18; -fx-border-color: #d9dde1; -fx-border-width: 0 0 1 0; }
+.address-label { -fx-text-fill: #33485a; -fx-font-weight: bold; }
+.address-field { -fx-background-color: white; -fx-border-color: #cbd3d9; -fx-background-radius: 3; -fx-border-radius: 3; -fx-padding: 7 9; }
+.address-field:focused { -fx-border-color: #13b5e5; -fx-border-width: 2; }
+.browser-frame { -fx-background-color: white; -fx-padding: 0; }
+.connection-overlay { -fx-background-color: #587d96; -fx-padding: 28; -fx-max-width: 640; -fx-max-height: 270; -fx-background-radius: 2; }
+.overlay-title { -fx-text-fill: #243a4d; -fx-font-size: 23; -fx-font-weight: bold; }
+.overlay-message { -fx-text-fill: #243a4d; -fx-font-size: 15; -fx-font-weight: bold; }
+.overlay-detail { -fx-text-fill: #e5edf1; -fx-font-size: 12; -fx-text-alignment: center; -fx-wrap-text: true; -fx-max-width: 520; }
+.desktop-footer { -fx-background-color: #f2f3f4; -fx-border-color: #d9dde1; -fx-border-width: 1 0 0 0; -fx-padding: 7 15; }
+.desktop-footer .label { -fx-text-fill: #697989; -fx-font-size: 11; }

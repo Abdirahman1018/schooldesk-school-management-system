@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student report card | SchoolDesk</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="classic.css">
+  <style>
+    body{background:#f3f5f7}.print-actions{max-width:900px;margin:20px auto;display:flex;justify-content:space-between;gap:10px;padding:0 20px}.report-sheet{max-width:900px;margin:0 auto 24px;background:#fff;padding:34px;border:1px solid #d8dee3;color:#26394a}
+    .report-brand{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #587d96;padding-bottom:16px;margin-bottom:18px}.report-brand h1{font-size:24px;margin:0}.report-brand p{margin:5px 0;color:#617587}.report-mark{width:54px;height:54px;display:grid;place-items:center;background:#587d96;color:#fff;font-size:28px;font-weight:800}
+    .report-title{text-align:center;margin:16px 0}.report-title h2{margin:0;font-size:20px}.report-title p{margin:5px;color:#6f7e8b}
+    .student-meta{display:grid;grid-template-columns:1fr 1fr;gap:9px 20px;margin:20px 0;padding:14px;background:#eef3f6}.student-meta div{display:flex;gap:7px}.student-meta b{min-width:112px}
+    .report-marks{width:100%;border-collapse:collapse}.report-marks th,.report-marks td{border:1px solid #cfd5da;padding:10px;text-align:left}.report-marks th{background:#dedede}.report-totals{margin:18px 0 30px auto;width:min(330px,100%);border:1px solid #cfd5da}.report-totals div{display:flex;justify-content:space-between;padding:9px 12px;border-bottom:1px solid #e1e4e6}.report-totals div:last-child{border:0;font-weight:700;background:#eef3f6}
+    .report-signatures{display:grid;grid-template-columns:1fr 1fr 1fr;gap:30px;margin-top:50px}.report-signatures span{padding-top:8px;border-top:1px solid #526372;text-align:center;font-size:12px;color:#596b7b}
+    .report-message{max-width:900px;margin:20px auto;padding:14px 20px;background:#fff3df;color:#7b5300;border:1px solid #eed6a3}
+    @media(max-width:700px){.report-sheet{padding:18px;margin:0 8px}.student-meta{grid-template-columns:1fr}.report-signatures{gap:12px}}
+    @page{size:A4 portrait;margin:14mm}
+    @media print{body{background:#fff}.no-print,.report-message{display:none!important}.print-actions{display:none!important}.report-sheet{max-width:none;margin:0;padding:0;border:0}.report-brand{break-inside:avoid}.report-marks{font-size:12px}.report-signatures{margin-top:60px}}
+  </style>
+</head>
+<body>
+  <div class="print-actions no-print"><a class="button secondary" href="/academics.html">← Back to class report</a><button class="button primary" id="print-card" disabled>Print report card</button></div>
+  <div class="report-message" id="report-message">Loading report card…</div>
+  <main class="report-sheet" id="report-sheet" hidden>
+    <header class="report-brand"><div><h1 id="school-name"></h1><p>Student academic report</p></div><div class="report-mark">S</div></header>
+    <section class="report-title"><h2>STUDENT REPORT CARD</h2><p id="term-period"></p></section>
+    <section class="student-meta">
+      <div><b>Student name</b><span id="student-name"></span></div><div><b>Student ID</b><span id="student-id"></span></div>
+      <div><b>Grade</b><span id="student-grade"></span></div><div><b>Class</b><span id="student-class"></span></div>
+    </section>
+    <table class="report-marks"><thead><tr><th>Subject</th><th>Mark</th><th>Maximum</th><th>Percent</th></tr></thead><tbody id="subject-marks"></tbody></table>
+    <section class="report-totals"><div><span>Total marks</span><b id="total-score"></b></div><div><span>Maximum possible</span><b id="total-maximum"></b></div><div><span>Average</span><b id="average-percent"></b></div></section>
+    <section class="report-signatures"><span>Subject teacher</span><span>Class manager</span><span>School head</span></section>
+  </main>
+  <script src="report-card.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.web.WebView?>
+<BorderPane xmlns="http://javafx.com/javafx/27" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.schooldesk.desktop.DesktopController" styleClass="desktop-shell">
+    <top>
+        <VBox spacing="0">
+            <HBox alignment="CENTER_LEFT" spacing="14" styleClass="desktop-header">
+                <Label text="S" styleClass="brand-mark" />
+                <VBox spacing="1">
+                    <Label text="School Management System" styleClass="brand-title" />
+                    <Label text="SchoolDesk desktop" styleClass="brand-subtitle" />
+                </VBox>
+                <HBox HBox.hgrow="ALWAYS" />
+                <Label fx:id="connectionStatus" text="Connecting to school system…" styleClass="connection-status" />
+                <Button fx:id="reconnectButton" text="Reconnect" onAction="#reconnect" styleClass="reconnect-button" />
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="10" styleClass="address-bar">
+                <Label text="School server" styleClass="address-label" />
+                <TextField fx:id="serverAddress" onAction="#reconnect" styleClass="address-field" />
+                <Button text="Open" onAction="#reconnect" styleClass="open-button" />
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <StackPane styleClass="browser-frame">
+            <WebView fx:id="schoolApp" minWidth="0" minHeight="0" />
+            <VBox fx:id="connectionOverlay" alignment="CENTER" spacing="12" styleClass="connection-overlay">
+                <Label text="SchoolDesk" styleClass="overlay-title" />
+                <Label text="Start the school server in NetBeans to open the full system." styleClass="overlay-message" />
+                <Label text="The main screen will then show the student form, records table, classes, attendance, reports, and staff tools." styleClass="overlay-detail" wrapText="true" />
+                <Button text="Reconnect" onAction="#reconnect" styleClass="open-button" />
+            </VBox>
+        </StackPane>
+    </center>
+    <bottom>
+        <HBox alignment="CENTER_LEFT" styleClass="desktop-footer">
+            <Label text="SchoolDesk • Sign in with your school staff account" />
+            <HBox HBox.hgrow="ALWAYS" />
+            <Label text="Local school server" />
+        </HBox>
+    </bottom>
+</BorderPane>
