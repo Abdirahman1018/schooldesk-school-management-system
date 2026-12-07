@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abdirahman1018.github.io/schooldesk-school-management-system/sitemap.xml
+
